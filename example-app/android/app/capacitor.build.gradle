@@ -10,7 +10,6 @@ android {
 dependencies {
     implementation project(':capacitor-splash-screen')
     implementation project(':capgo-capacitor-stripe-identity')
-    implementation project(':capgo-capacitor-updater')
 
 }
 
