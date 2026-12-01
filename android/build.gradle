@@ -8,6 +8,7 @@ ext {
 
     playServicesWalletVersion = rootProject.hasProperty('playServicesWalletVersion') ? rootProject.ext.playServicesWalletVersion : '19.2.+'
     identityVersion = rootProject.hasProperty('identityVersion') ? rootProject.ext.identityVersion : '23.10.+'
+    litertVersion = rootProject.hasProperty('litertVersion') ? rootProject.ext.litertVersion : '1.4.1'
 }
 
 buildscript {
@@ -67,7 +68,13 @@ dependencies {
 
     implementation("com.stripe:identity:$identityVersion") {
         exclude group: 'androidx.emoji2', module: 'emoji2'
+        // litert-support is an empty wrapper AAR that shares the namespace org.tensorflow.lite.support with
+        // litert-support-api. AGP 9 (Capacitor 9) fails apps on duplicate namespaces (android.uniquePackageNames),
+        // so depend on its two real dependencies directly instead.
+        exclude group: 'com.google.ai.edge.litert', module: 'litert-support'
     }
+    implementation "com.google.ai.edge.litert:litert-support-api:$litertVersion"
+    implementation "com.google.ai.edge.litert:litert:$litertVersion"
 
     implementation "com.google.android.gms:play-services-wallet:$playServicesWalletVersion"
 }
