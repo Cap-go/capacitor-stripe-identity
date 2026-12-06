@@ -13,6 +13,7 @@ import com.stripe.android.identity.IdentityVerificationSheet.VerificationFlowRes
 
 @CapacitorPlugin(name = "StripeIdentity")
 class StripeIdentityPlugin : Plugin() {
+    private val pluginVersion = "9.0.0"
     private val implementation = StripeIdentity(
         { this.context },
         { this.activity },
@@ -65,5 +66,12 @@ class StripeIdentityPlugin : Plugin() {
     @PluginMethod
     fun present(call: PluginCall) {
         implementation.present(call)
+    }
+
+    @PluginMethod
+    fun getPluginVersion(call: PluginCall) {
+        val ret = JSObject()
+        ret.put("version", pluginVersion)
+        call.resolve(ret)
     }
 }
