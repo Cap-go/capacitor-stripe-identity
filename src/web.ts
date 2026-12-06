@@ -55,4 +55,8 @@ export class StripeIdentityWeb extends WebPlugin implements StripeIdentityPlugin
       result: IdentityVerificationSheetEventsEnum.Completed,
     });
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }

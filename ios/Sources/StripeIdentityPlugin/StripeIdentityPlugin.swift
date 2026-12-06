@@ -11,10 +11,12 @@ import PassKit
 public class StripeIdentityPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StripeIdentityPlugin"
     public let jsName = "StripeIdentity"
+    private let pluginVersion: String = "9.0.0"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "initialize", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "create", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "present", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "present", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
     private let implementation = StripeIdentity()
 
@@ -34,6 +36,10 @@ public class StripeIdentityPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func present(_ call: CAPPluginCall) {
         self.implementation.present(call)
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 
     func getRootVC() -> UIViewController? {
