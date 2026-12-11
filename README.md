@@ -148,6 +148,15 @@ await StripeIdentity.present();
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-stripe-pay`](https://github.com/Cap-go/capacitor-stripe-pay) ([docs](https://capgo.app/docs/plugins/stripe-pay/)) — Stripe Identity document & selfie verification sheet. Stripe KYC verification sibling to `capacitor-stripe-pay`.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`initialize(...)`](#initialize)
