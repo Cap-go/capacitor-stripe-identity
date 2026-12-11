@@ -11,7 +11,7 @@ import PassKit
 public class StripeIdentityPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "StripeIdentityPlugin"
     public let jsName = "StripeIdentity"
-    private let pluginVersion: String = "9.1.0"
+    private let pluginVersion: String = "9.1.1"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "initialize", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "create", returnType: CAPPluginReturnPromise),
